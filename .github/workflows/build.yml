@@ -1,0 +1,35 @@
+
+name: Build Kyzry Auction House
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Extract project
+        run: |
+          unzip -q KyzryAuctionHouse-1.0.0-source.zip
+          cd KyzryAuctionHouse
+          mvn -B clean package
+
+      - name: Upload plugin JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: KyzryAuctionHouse-1.0.0
+          path: KyzryAuctionHouse/target/KyzryAuctionHouse-1.0.0.jar
+          

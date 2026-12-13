@@ -30,5 +30,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: KyzryAuctionHouse-1.0.0
-          path: KyzryAuctionHouse/target/KyzryAuctionHouse-1.0.0.jar
+          path: KyzryAuctionHouse/target/KyzryAuctionHouse-1.1.0.jar
           
